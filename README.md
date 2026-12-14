@@ -62,7 +62,8 @@ The `SPEC_MODE` values in `spec_scheduler.py`:
 | `greedycode_hotchat_summary.csv` | Greedy HumanEval then ShareGPT at temperature 1.6, five setups, two runs each. |
 | `specbench_decreasing_summary.csv` | Five Spec-Bench tasks served in decreasing order of acceptance, all five setups. |
 | `specbench_alternating_summary.csv` | The same tasks in alternating order; chat table, code table and controller only. |
-| `cost_model.json` | Profiled mean step time T(B, K) for K = 0…5 (A40, Qwen3-8B with Qwen3-0.6B draft). |
+| `cost_model.json` | Profiled mean step time T(B, K) for K = 0…5 (A40, Qwen3-8B with Qwen3-0.6B draft), built with `--stat mean --steps all`. This is the file the controller and both tables used. |
+| `profile/K0` … `profile/K5` | Per-step profiling logs (`steps.csv`: batch size, prompt tokens, K, step time), one folder per fixed K. |
 | `auto_table_chat_a072.json`, `auto_table_code_a085.json` | The static tables auto-tuned at a = 0.72 (chat) and a = 0.85 (code), in vLLM's `[[first_batch, last_batch, K], …]` format. |
 
 Columns in the summary CSVs:
@@ -80,10 +81,15 @@ Columns in the summary CSVs:
 
 Each row is the mean over runs of vLLM's benchmark output.
 
-## Reproduce the result tables (no GPU)
+## Reproduce the result tables and the cost model (no GPU)
 
 ```bash
 python3 make_tables.py
+
+# Rebuild the cost model and the chat table from the profiling logs
+python3 build_cost_model.py --dir results/profile --stat mean --steps all --alpha 0.72 --out /tmp/cm
+# /tmp/cm/cost_model.json and /tmp/cm/auto_table.json match results/cost_model.json
+# and results/auto_table_chat_a072.json; use --alpha 0.85 for the code table
 ```
 
 This prints the gap tables in the report:
