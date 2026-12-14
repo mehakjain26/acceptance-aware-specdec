@@ -63,7 +63,7 @@ The `SPEC_MODE` values in `spec_scheduler.py`:
 | `specbench_decreasing_summary.csv` | Five Spec-Bench tasks served in decreasing order of acceptance, all five setups. |
 | `specbench_alternating_summary.csv` | The same tasks in alternating order; chat table, code table and controller only. |
 | `cost_model.json` | Profiled mean step time T(B, K) for K = 0…5 (A40, Qwen3-8B with Qwen3-0.6B draft), built with `--stat mean --steps all`. This is the file the controller and both tables used. |
-| `profile/K0` … `profile/K5` | Per-step profiling logs (`steps.csv`: batch size, prompt tokens, K, step time), one folder per fixed K. |
+| `profile/K0` … `profile/K5` | Profiling logs, one folder per fixed K: `steps.csv` (one row per step: batch size, prompt tokens, K, step time) and `windows.csv` (accepted tokens and rejections per time window, which give the acceptance rate and tokens per step at each K). |
 | `auto_table_chat_a072.json`, `auto_table_code_a085.json` | The static tables auto-tuned at a = 0.72 (chat) and a = 0.85 (code), in vLLM's `[[first_batch, last_batch, K], …]` format. |
 
 Columns in the summary CSVs:
