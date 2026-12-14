@@ -1,0 +1,9 @@
+workload,request_rate,best_setup,nospec_pct_slower,fixed3_pct_slower,auto_pct_slower,auto85_pct_slower,ctrl_pct_slower
+chat,2,auto,60.7,0.2,0.0,7.6,0.8
+chat,4,ctrl,42.5,1.1,0.0,16.3,0.0
+chat,8,ctrl,3.5,5.6,0.3,21.6,0.0
+chat,16,nospec,0.0,15.2,9.5,28.4,nan
+code,2,ctrl,144.3,8.8,6.1,0.4,0.0
+code,4,auto85,120.0,3.6,3.6,0.0,0.2
+code,8,fixed3,39.0,0.0,2.3,2.2,2.9
+code,16,nospec,0.0,0.5,2.7,1.4,nan

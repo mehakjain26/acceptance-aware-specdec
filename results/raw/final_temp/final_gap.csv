@@ -1,0 +1,9 @@
+workload,request_rate,best_setup,nospec_pct_slower,fixed3_pct_slower,auto_pct_slower,auto85_pct_slower,ctrl_pct_slower
+codeg,2,auto85,152.1,10.1,7.7,0.0,0.4
+codeg,4,auto85,132.7,5.6,5.8,0.0,1.0
+codeg,8,fixed3,46.2,0.0,3.7,0.9,3.7
+codeg,16,fixed3,3.9,0.0,4.0,0.6,nan
+hotchat,2,ctrl,25.9,7.6,8.0,28.8,0.0
+hotchat,4,ctrl,8.2,14.7,17.3,36.2,0.0
+hotchat,8,nospec,0.0,37.4,26.0,67.2,14.1
+hotchat,16,nospec,0.0,50.5,36.3,71.6,nan

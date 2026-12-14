@@ -66,6 +66,17 @@ The `SPEC_MODE` values in `spec_scheduler.py`:
 | `profile/K0` … `profile/K5` | Profiling logs, one folder per fixed K: `steps.csv` (one row per step: batch size, prompt tokens, K, step time) and `windows.csv` (accepted tokens and rejections per time window, which give the acceptance rate and tokens per step at each K). |
 | `auto_table_chat_a072.json`, `auto_table_code_a085.json` | The static tables auto-tuned at a = 0.72 (chat) and a = 0.85 (code), in vLLM's `[[first_batch, last_batch, K], …]` format. |
 
+### Raw data in `results/raw/`
+
+Everything the summary files above were computed from: the benchmark client's JSON output for every run (one file per workload, rate and repetition, with per-request latencies) and the scheduler's logs (`windows.csv`, `segments.csv`, `steps.csv`). Server logs are left out.
+
+| Folder | Experiment |
+|---|---|
+| `sweep/`, `sweep_code/` | Fixed K = 0, 1, 3, 5 on chat and on code, three runs each (report Table 1), run with `SPEC_MODE=fixed` on one server per K. `sweep_summary.csv` and `sweep_code_summary.csv` also give tokens per step at each K, used to check E(K; a). |
+| `probe/`, `probe_workloads/` | Acceptance rate per workload at fixed K = 3 (report Table 2). |
+| `final/`, `final_temp/`, `final_spec/`, `final_spec_alt/` | Chat then code; greedy code then hot chat; Spec-Bench in decreasing and alternating order. One folder per setup. |
+| `step3/` | Forced-K test: K = 5 → 1 → 0 → 3 on a live server. |
+
 Columns in the summary CSVs:
 
 | Column | Meaning |
@@ -92,7 +103,14 @@ python3 build_cost_model.py --dir results/profile --stat mean --steps all --alph
 # and results/auto_table_chat_a072.json; use --alpha 0.85 for the code table
 ```
 
-This prints the gap tables in the report:
+To recompute the acceptance rates and regenerate the plots and timelines from the raw data (writes into the given folder):
+
+```bash
+PROBE_DIR=results/raw/probe_workloads python3 summarize_probe.py   # also results/raw/probe
+RCAC_SCRATCH=$PWD/results/raw FINAL_DIR=final python3 plot_final.py                      # or final_temp, final_spec, final_spec_alt
+```
+
+`make_tables.py` prints the gap tables in the report:
 - Table 3: chat then code.
 - Table 4: greedy code then hot chat.
 - The Spec-Bench worst gaps: 3.4% for the controller vs 8.1 / 9.3 / 24.0% for the chat table, fixed K = 3 and the code table in decreasing order, and 2.3% vs 7.0 / 21.8% in alternating order.
