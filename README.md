@@ -42,7 +42,7 @@ The controller is a custom scheduler class, loaded with vLLM's `--scheduler-cls`
 | `make_tables.py` | Reproduces the report's result tables from the CSVs in `results/`. Needs no GPU. |
 | `acceptance_probe.sh`, `probe_workloads.sh`, `summarize_probe.py`, `filter_sharegpt.py` | Measure acceptance `a` per workload at fixed K = 3. |
 | `step3.sh`, `forced_k_scheduler.py`, `summarize_step3.py` | Feasibility test: change K on a live server (K = 5 → 1 → 0 → 3) and check that vLLM applies each K. |
-| `diagnose_highload.py`, `crash_test.sh` | Diagnostics for behaviour at high load and large batch sizes. |
+| `diagnose_highload.py` | Diagnostic: compares measured time per output token at high load with what the cost model predicts. |
 | `results/` | Measured data behind the report (see below). |
 
 The `SPEC_MODE` values in `spec_scheduler.py`:
